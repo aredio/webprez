@@ -18,7 +18,7 @@ try {
   // Fixture local em storage.objects no bucket aulas, com owner_id do professor.
   const arquivo = materia.owner_id + '/' + materia.owner_id + '.png'
   const markdown = '# Primeira\n---\n![Foto](https://projeto.test/storage/v1/object/authenticated/aulas/' + arquivo + ')\n<!-- /storage/v1/object/authenticated/aulas/' + arquivo.replace('.png','.jpg') + ' -->'
-  const [aula] = await api('lessons','POST',{subject_id:materia.id,numero:1,titulo:'Aula',markdown},true)
+  const [aula] = await api('lessons','POST',{subject_id:materia.id,titulo:'Aula',markdown},true)
   const gerir = (p_acao,p_token,p_versao) => api('rpc/gerir_publicacao','POST',{p_aula:aula.id,p_acao,p_token,p_versao,p_midias:p_versao===aula.atualizado_em?[arquivo]:[]},true)
   const ler = (p_token,p_arquivo) => api('rpc/ler_publicacao','POST',{p_token,p_arquivo})
   assert.equal((await gerir('consultar')).token,null)

@@ -40,7 +40,7 @@ npx supabase migration list --linked
 npx supabase db push --linked --dry-run
 ```
 
-Confira o destino e a [lista de migrações](../supabase/migrations). Em projeto novo, espere as versões `202612270001` a `202612270005`, em ordem. Elas criam biblioteca, mídia, publicações, autorização dos arquivos publicados e numeração automática. Se já executou SQL manualmente, **pare se houver divergência entre o histórico e o esquema**. Compare os arquivos aplicados antes de [reconciliar o histórico](https://supabase.com/docs/reference/cli/supabase-migration-repair). Reexecutar migrações pode falhar ou alterar dados.
+Confira o destino e a [lista de migrações](../supabase/migrations). Em projeto novo, espere as versões `202612270001` a `202612270006`, em ordem. Elas criam biblioteca, mídia, publicações, autorização dos arquivos publicados, numeração automática e privilégios mínimos da Data API. Se já executou SQL manualmente, **pare se houver divergência entre o histórico e o esquema**. Compare os arquivos aplicados antes de [reconciliar o histórico](https://supabase.com/docs/reference/cli/supabase-migration-repair). Reexecutar migrações pode falhar ou alterar dados.
 
 Após conferir a simulação, [aplique as pendentes](https://supabase.com/docs/guides/deployment/database-migrations) e confirme que as colunas local e remota coincidem.
 

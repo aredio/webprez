@@ -37,4 +37,4 @@
 - 004 valida o dono e autoriza mídias exibidas por caminho exato. Atualizar cópias antigas após revisar o rascunho.
 - Editor, biblioteca, exportação e duplicação consultam o mesmo estado por aula. A confirmação libera a edição se não houver conflito. Falhas indicam tentativa automática ou manual.
 - Cabeçalho sem quebra final, itálico com negrito, contraste AA, paginação e 005 com numeração atômica por matéria.
-- Lint, 98 testes e build passaram. Oito combinações de tela, envio e armazenamento. WebKit com API simulada validou falha parcial, edição retomada e nova tentativa manual. Falta aplicar migrações e validar no ambiente hospedado.
+- Lint, 98 testes e build passaram. Oito combinações de tela, envio e armazenamento. WebKit com API simulada validou falha parcial, edição retomada e nova tentativa manual. 006 testada em PostgreSQL sem grants automáticos. Falta aplicar e validar no ambiente hospedado.
