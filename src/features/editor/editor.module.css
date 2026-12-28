@@ -1,0 +1,77 @@
+.editor:not([hidden]) {
+  display:flex;flex-direction:column;height:100dvh;min-height:540px;
+  font-size:var(--pequeno);
+}
+.topo,.barra,.abas,.lista {display:flex;align-items:center;gap:var(--sm)}
+.topo,.rodape,.fonte,.barra,.abas {background:var(--papel)}
+.topo,.barra,.abas {border-bottom:1px solid var(--linha)}
+.topo {padding:var(--md) var(--xl);gap:var(--lg)}
+.topo strong {font:bold var(--medio) var(--titulo);letter-spacing:-.045em;color:var(--acao);margin-right:auto}
+.topo span,.barra span {color:var(--suave)}
+.topo button {padding:var(--sm) var(--lg)}
+.abas {display:none}
+.paineis {flex:1;min-height:0;display:grid;grid-template-columns:42% 58%;grid-template-rows:100%}
+.fonte,.painel {display:flex;flex-direction:column;min-height:0;min-width:0}
+.fonte {border-right:1px solid var(--linha)}
+.barra {padding:var(--sm) var(--xl);gap:var(--xs);min-height:54px}
+.barra strong {margin-right:auto}
+.barra button,.abas button {
+  display:flex;align-items:center;justify-content:center;gap:var(--xs);
+  min-width:36px;height:36px;background:transparent;border-radius:var(--raio);
+}
+.barra i {font:bold italic 1.125rem serif}
+.barra button:enabled:hover,.abas [aria-pressed=true],.barra .novo {background:var(--leve);color:var(--acao)}
+.barra .novo {font-weight:bold;padding-inline:var(--md);margin-left:var(--sm)}
+.codigo {flex:1;min-height:0;overflow:hidden}
+.codigo :global(.cm-editor) {height:100%}
+.codigo :global(.cm-editor.cm-focused) {outline:2px solid var(--acao);outline-offset:-2px}
+.codigo :global(.cm-scroller) {overflow:auto;line-height:1.7}
+.codigo :global(.cm-content) {padding-block:var(--lg)}
+.codigo :global(.cm-gutters) {background:var(--papel);color:var(--suave);border:none;padding-inline:var(--sm)}
+.codigo :global(.cm-activeLine) {background:var(--leve)}
+.palco {flex:1;min-height:0;container-type:size;display:grid;place-items:center}
+.previa {position:relative;overflow:hidden;aspect-ratio:16/9;width:100%}
+.palco>.previa {width:min(92cqw, 158cqh);border-radius:var(--raio);box-shadow:0 6px 20px color-mix(in srgb,var(--texto) 12%,transparent)}
+.escala {position:absolute;top:0;left:0;transform-origin:top left}
+.vazio,.alerta {position:absolute;inset:auto 0 0;background:var(--aviso);color:var(--texto);text-align:center;padding:var(--sm)}
+.vazio {background:var(--leve)}
+.rodape {border-top:1px solid var(--linha)}
+.rodape .barra {border:none}
+.lista {overflow-x:auto;padding:var(--sm) var(--xl) var(--md);gap:var(--lg)}
+.lista button {flex:none;width:clamp(120px,12vw,184px);padding:0;background:transparent;color:var(--suave)}
+.lista .previa {border-radius:var(--raio);pointer-events:none;margin-bottom:var(--xs)}
+.lista [aria-current=true] .previa {outline:3px solid var(--acao);outline-offset:2px}
+.lista [aria-current=true] {color:var(--acao);font-weight:bold}
+.lista button:hover .previa {outline:2px solid var(--acao);outline-offset:2px}
+@media(max-width:800px) {
+  .abas {display:flex;padding:var(--xs) var(--md)}
+  .abas button {flex:1;font-weight:bold}
+  .paineis {grid-template-columns:100%}
+  .editor[data-visual=true] .fonte,.editor[data-visual=false] .painel {display:none}
+  .topo,.barra {padding:var(--sm);gap:var(--xs)}
+  .topo strong {font-size:1rem}
+  .topo span {font-size:.8125rem;text-align:center}
+  .topo button,.barra .novo {padding-inline:var(--sm);margin:0}
+  .lista {padding-inline:var(--md)}
+  .lista button {width:108px}
+  .rodape strong {display:none}
+  .rodape .barra {justify-content:space-between}
+}
+.topo {flex-wrap:wrap}
+.topo a,.baixar {color:var(--acao);font-weight:bold;background:transparent}
+.topo strong {font-size:1rem;max-width:35vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topo span {margin-left:auto;max-width:40ch}
+@media(max-width:800px) {
+  .topo strong {display:none}
+  .topo span {order:4;width:100%;max-width:none}
+  .topo {justify-content:space-between}
+}
+.topo button[aria-expanded=true] {background:var(--leve);border-radius:var(--raio)}
+@media(min-width:801px){
+  .editor[data-painel=true] .paineis {grid-template-columns:minmax(292px, 1fr) minmax(0, 1.45fr) 282px}
+  .editor[data-painel=true] .barra {padding-inline:var(--md)}
+}
+@media(max-width:800px){
+  .editor[data-painel=true] .fonte,.editor[data-painel=true] .painel {display:none}
+  .topo {justify-content:center}
+}

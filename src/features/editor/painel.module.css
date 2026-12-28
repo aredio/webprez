@@ -1,0 +1,26 @@
+.painel {
+  background:var(--papel);border-left:1px solid var(--linha);overflow:auto;
+  min-width:0;min-height:0;padding-bottom:var(--lg);font-size:.9rem;
+}
+.titulo,.cor,.paleta {display:flex;align-items:center;justify-content:space-between}
+.titulo {height:54px;padding:0 var(--lg);border-bottom:1px solid var(--linha);font-size:var(--pequeno)}
+.painel fieldset {
+  display:grid;gap:var(--md);border:0;border-bottom:1px solid var(--linha);
+  min-width:0;padding:var(--lg);margin:0
+}
+.painel legend {float:left;font-weight:bold;color:var(--acao);padding:0}
+.painel label:not(.cor),.painel form {display:grid;gap:var(--xs);min-width:0}
+.painel p {font-size:.83rem}
+.painel select,.painel input:not([type=range]),.painel button {
+  border:1px solid var(--borda);padding:var(--xs);border-radius:var(--raio);
+  font:inherit;background:var(--papel);color:var(--texto);min-width:0;min-height:34px
+}
+.painel input,.painel select {width:100%;margin:0;accent-color:var(--acao)}
+.painel .cor input {width:36px;padding:2px}
+.dupla {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sm);align-items:end}
+.painel button {background:var(--leve);color:var(--acao);border:none;font-weight:bold}
+.painel button:enabled:hover {outline:2px solid var(--acao)}
+.painel .titulo button {width:32px;font-size:1.25rem}
+.paleta {background:var(--base);border-radius:var(--raio);padding:var(--sm)}
+.painel .paleta button {width:28px;min-height:28px;border-radius:50%;opacity:1}
+.paleta button:disabled {cursor:not-allowed}

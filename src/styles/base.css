@@ -1,0 +1,43 @@
+@font-face {font-family:Montserrat;src:url(/fonts/Montserrat-Bold.otf);font-weight:700;font-display:swap}
+@font-face {font-family:Caladea;src:url(/fonts/Caladea-Bold.ttf);font-weight:700;font-display:swap}
+@font-face {font-family:'Liberation Sans';src:url(/fonts/LiberationSans-Regular.ttf);font-display:swap}
+@font-face {font-family:'Liberation Sans';src:url(/fonts/LiberationSans-Bold.ttf);font-weight:700;font-display:swap}
+
+:root {
+  --fundo:#f7f8fa; --papel:#fff; --texto:#17233b; --suave:#515f75;
+  --acao:#424cc3; --linha:#dce1eb; --borda:#788396; --leve:#eef0ff;
+  --xs:4px; --sm:8px; --md:12px; --lg:16px; --xl:24px; --xxl:32px; --secao:40px;
+  --raio:8px; --cartao:16px;
+  --titulo:Montserrat, sans-serif; --corpo:'Liberation Sans', sans-serif;
+  --grande:clamp(2rem,4vw,3rem); --medio:1.375rem; --pequeno:.9375rem;
+  font: 1rem/1.5 var(--corpo);
+  color:var(--texto); background:var(--fundo);
+}
+[data-tema="Claro"] {--base:#f1efff; --tinta:#282358; --sol:#9384ff}
+[data-tema="Escuro"] {--base:#161e38; --tinta:#f8faff; --sol:#ff996e}
+[data-tema="Quadro"] {--base:#104a40; --tinta:#fffef0; --sol:#ffda70}
+* {box-sizing:border-box}
+body,h1,h2,h3,p {margin:0}
+h1,h2,h3 {font-family:var(--titulo); line-height:1.25; letter-spacing:-.035em}
+h1 {font-size:var(--grande)}
+h2 {font-size:var(--medio); margin-bottom:var(--lg)}
+h3 {font-size:1rem}
+p {color:var(--suave)}
+button,input {font:inherit;color:inherit}
+button {cursor:pointer; border:0}
+button:disabled {cursor:default; opacity:.55}
+:focus-visible {outline:3px solid var(--acao); outline-offset:3px}
+:root {
+  --preto:#000; --palco:#0d1019; --controle:#252b3b; --aviso:#ffda70;
+  --respiro-slide:64px; --texto-slide:38px; --titulo-slide:76px;
+}
+[data-tema="Claro"] {--destaque:#4935b5}
+[data-tema="Escuro"] {--destaque:#ffb995}
+[data-tema="Quadro"] {--destaque:var(--aviso)}
+[data-fonte="Caladea"] {--titulo:Caladea, serif}
+:root {
+  --materia-verde:#104a40; --materia-terra:#9a4537; --materia-roxa:#744892; --materia-azul:#206481;
+}
+[data-tema="Claro"] {--azul:#134ca3;--verde:#11613d;--rosa:#a61352;--violeta:#79238f}
+[data-tema="Escuro"] {--azul:#92caff;--verde:#6ce1b0;--rosa:#ff9cc9;--violeta:#ceafff}
+[data-tema="Quadro"] {--azul:#9cdfff;--verde:#9cf5b3;--rosa:#ffb5ce;--violeta:#ead2ff}

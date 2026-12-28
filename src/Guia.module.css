@@ -1,0 +1,47 @@
+.wrap {width:min(1120px,92%); margin:auto}
+header {background:var(--papel); border-bottom:1px solid var(--linha)}
+header .wrap,.logo,nav,.card>span,article.box,.colors {
+  display:flex; align-items:center; justify-content:space-between;
+}
+header .wrap {padding-block:var(--lg)}
+.logo {gap:var(--sm); font:bold var(--medio) var(--titulo); letter-spacing:-.05em}
+nav {gap:var(--xxl)}
+nav a {color:var(--suave);text-decoration:none;font-weight:bold;font-size:var(--pequeno)}
+nav a:hover {color:var(--acao);text-decoration:underline}
+main.wrap {padding-block:var(--secao)}
+main>p {margin-top:var(--sm);font-size:1.125rem}
+section {margin-top:var(--secao);scroll-margin:var(--xl)}
+.grid {display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--xl)}
+.card,.box {
+  padding:0; background:var(--papel);border:1px solid var(--linha);
+  border-radius:var(--cartao); overflow:hidden;
+}
+.card:hover {border-color:var(--acao)}
+.card>span:last-child {padding:var(--lg) var(--xl);font:bold 1rem var(--titulo)}
+.card svg {color:var(--suave)}
+.slide {
+  container-type:inline-size; aspect-ratio:16/9; position:relative;
+  background:var(--base); color:var(--tinta); text-align:left;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.slide svg {position:absolute;inset:0;width:100%;color:inherit}
+.slide span,.slide strong {margin-left:9%; font-family:var(--titulo);font-weight:bold}
+.slide span {font-size:3.3cqw;letter-spacing:.14em;margin-bottom:3cqw}
+.slide strong {font-size:8cqw;line-height:1.06;letter-spacing:-.045em}
+.box {padding:var(--xl);display:grid;gap:var(--lg)}
+article.box {justify-content:flex-start;gap:var(--xl)}
+article strong {font-size:3.25rem;line-height:1.3;color:var(--acao)}
+article p {margin-top:var(--xs)}
+.colors {flex-wrap:wrap;gap:var(--lg)}
+.colors span {flex:1;min-width:85px;font-family:monospace}
+.colors i {display:block;height:56px;border-radius:var(--raio);border:1px solid var(--linha);margin-bottom:var(--sm)}
+@media(max-width:800px) {
+  .grid {grid-auto-flow:row;gap:var(--lg)}
+  header .wrap {flex-direction:column;gap:var(--lg)}
+  nav {width:100%;gap:var(--xs);flex-wrap:wrap}
+  nav a {font-size:.875rem}
+  .wrap {max-width:520px}
+  main.wrap {padding-block:var(--xl)}
+  section {margin-top:var(--xxl)}
+  article.box {flex-wrap:wrap;gap:var(--sm)}
+}

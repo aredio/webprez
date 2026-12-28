@@ -1,0 +1,11 @@
+{
+  "headers": [{
+    "source": "/a/:path*",
+    "headers": [
+      { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+      { "key": "Referrer-Policy", "value": "strict-origin" },
+      { "key": "Cache-Control", "value": "private, no-store" }
+    ]
+  }],
+  "rewrites": [{"source": "/(.*)", "destination": "/index.html"}]
+}

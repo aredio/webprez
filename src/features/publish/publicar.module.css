@@ -1,0 +1,11 @@
+.abrir,.painel a {background:transparent;color:var(--acao);font-weight:bold}
+.painel,.link,.link label {display:grid;gap:var(--md);grid-template-columns:minmax(0,1fr)}
+.painel {max-width:720px;margin:auto;line-height:1.45}
+.painel button {margin:0}
+.painel span:empty {display:none}
+.link {border-top:1px solid var(--linha);padding-top:var(--lg)}
+.link input {border:1px solid var(--borda);border-radius:var(--raio);padding:var(--md);font:inherit}
+.link a {align-self:center}
+.link .qr {justify-self:center;display:grid;gap:var(--sm);color:var(--acao);font-weight:bold;background:var(--papel);padding:0}
+.qr svg {width:min(228px,65vw);background:var(--papel);color:var(--preto)}
+.qr[aria-expanded=true] svg {width:min(68vw,74dvh,700px)}

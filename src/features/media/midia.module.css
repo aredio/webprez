@@ -1,0 +1,21 @@
+.modal {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--md);font-size:var(--pequeno)}
+.modal button {margin:0}
+.barra,.abas {display:flex;flex-wrap:wrap;align-items:center;gap:var(--sm);justify-content:space-between}
+.abas {background:var(--fundo);padding:var(--xs);border-radius:var(--raio)}
+.abas button,.modal select,.modal input[type=search] {
+  font:inherit;padding:var(--sm) var(--md);border-radius:var(--raio);background:var(--papel);color:var(--texto);
+  border:1px solid var(--borda);min-width:0
+}
+.abas button {border:none;background:transparent;font-weight:bold}
+.abas [aria-pressed=true] {background:var(--acao);color:var(--papel)}
+.modal input[type=search] {padding:var(--md);font-size:1rem}
+.modal a {color:var(--acao)}
+.barra span,.grade {color:var(--suave)}
+.grade {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--md);
+  max-height:38dvh;overflow:auto;padding:var(--sm);font-size:.875rem}
+.grade button,.grade img {display:block;width:100%;aspect-ratio:16/10;border-radius:var(--raio);
+  padding:0;object-fit:contain;background:var(--fundo)}
+.grade button:hover {outline:2px solid var(--acao)}
+.upload {border-top:1px solid var(--linha);padding-top:var(--md);display:grid;gap:var(--sm);font-weight:bold}
+.upload input {max-width:100%;min-width:0}
+@media(max-width:660px){.grade {grid-template-columns:repeat(2,minmax(0,1fr))}}

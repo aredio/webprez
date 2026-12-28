@@ -1,0 +1,20 @@
+.primary,.secondary,.field input {
+  padding:var(--md) var(--lg);
+  border-radius:var(--raio);
+  background:var(--papel);
+  border:1px solid var(--borda);
+}
+.primary,.secondary,.field {font-weight:bold}
+.primary {background:var(--acao); color:var(--papel); border-color:var(--acao)}
+.primary:hover,.secondary:enabled:hover {filter:brightness(.92)}
+.field {display:grid;gap:var(--sm)}
+.field input {width:100%;font-weight:normal}
+.bar {display:flex;gap:var(--sm);flex-wrap:wrap}
+.notice {padding:var(--lg);background:var(--leve);border-radius:var(--raio)}
+.modal {
+  width:min(90%, 960px, 130vh); color:var(--texto); background:var(--papel);
+  padding:var(--xl); border:none; border-radius:var(--cartao); overflow-wrap:anywhere;
+}
+.modal:has(p) {max-width:440px}
+.modal button {margin-top:var(--lg)}
+.modal::backdrop {background:color-mix(in srgb,var(--texto) 60%,transparent)}
