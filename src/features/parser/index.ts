@@ -46,6 +46,7 @@ function formatar(node: Root | Element, creditos: Set<string>) {
   if (node.type === 'element' && ['code', 'pre'].includes(node.tagName)) return
   const filhos: ElementContent[] = []
   let abertura = -1
+  let marca = -1
   for (const filho of node.children) {
     if (filho.type === 'doctype') continue
     if (filho.type === 'element') formatar(filho, creditos)
@@ -55,7 +56,7 @@ function formatar(node: Root | Element, creditos: Set<string>) {
     }
     let inicio = 0
     const texto = filho.value
-    for (const m of texto.matchAll(/==(.+?)==|@video\(([^)\s]+)\)|\[|\]\{cor=([a-z]+)\}|\]|\n/g)) {
+    for (const m of texto.matchAll(/(==)|@video\(([^)\s]+)\)|\[|\]\{cor=([a-z]+)\}|\]|\n/g)) {
       const trecho = texto.slice(inicio, m.index)
       if (trecho) filhos.push({ type: 'text', value: trecho })
       inicio = m.index + m[0].length
@@ -63,13 +64,23 @@ function formatar(node: Root | Element, creditos: Set<string>) {
       if (src) {
         filhos.push({ type: 'element', tagName: 'iframe', properties: { dataPlayerSrc:src, title: 'Vídeo da aula', allowFullScreen: true }, children: [] })
       } else if (m[1]) {
-        filhos.push({ type: 'element', tagName: 'mark', properties: {}, children: [{ type: 'text', value: m[1] }] })
+        if (marca >= 0 && filhos.length > marca + 1) {
+          if (abertura > marca) abertura = -1
+          const children = filhos.splice(marca).slice(1)
+          filhos.push({ type:'element', tagName:'mark', properties:{}, children })
+          marca = -1
+        } else {
+          marca = filhos.length
+          filhos.push({ type:'text', value:m[0] })
+        }
       } else if (m[3] && Object.hasOwn(paleta, m[3]) && abertura >= 0 && filhos.length > abertura + 1) {
         // Uma seleção pode envolver nós de ênfase e negrito gerados pelo remark.
+        if (marca > abertura) marca = -1
         const children = filhos.splice(abertura).slice(1)
         filhos.push({ type: 'element', tagName: 'span', properties: { className: [m[3]] }, children })
         abertura = -1
       } else {
+        if (m[0] === '\n') marca = -1
         if (m[0] === '[') abertura = filhos.length
         else if (!m[2]) abertura = -1
         filhos.push({ type: 'text', value: m[0] })

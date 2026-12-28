@@ -1,5 +1,6 @@
+import { observar, snapshot, lerAula, conteudo, semCopia } from './sessoes'
 import { paginar } from './paginar'
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, useSyncExternalStore, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { Aviso, Barra, Botao, Campo } from '../../components'
 import { db, type Materia, type Resumo } from '../../lib/supabase'
@@ -10,6 +11,7 @@ const normalizar = (v: string) => v.normalize('NFD').replace(/\p{M}/gu,'').toLow
 const cores = ['--acao','--materia-verde','--materia-terra','--materia-roxa','--materia-azul']
 
 export default function Biblioteca({ materia }: { materia?: string }) {
+  useSyncExternalStore(observar,snapshot)
   const [materias, definir] = useState<Materia[]>([])
   const [aulas, listar] = useState<Resumo[]>([])
   const [busca, buscar] = useState('')
@@ -26,7 +28,7 @@ export default function Biblioteca({ materia }: { materia?: string }) {
         const [m,a] = await Promise.all([
           paginar<Materia>((de,ate) => db().from('subjects').select('id,nome,cor,ordem',{count:'exact'})
             .order('ordem').range(de,ate)),
-          paginar<Resumo>((de,ate) => db().from('lessons').select('id,subject_id,numero,titulo,atualizado_em',{count:'exact'})
+          paginar<Resumo>((de,ate) => db().from('lessons').select('id,owner_id,subject_id,numero,titulo,atualizado_em',{count:'exact'})
             .order('numero').order('id').range(de,ate)),
         ])
         if (!ativo) return
@@ -70,6 +72,13 @@ export default function Biblioteca({ materia }: { materia?: string }) {
     })
   }
 
+  function textoAtual(item:Resumo) {
+    return conteudo(item, async () => {
+      const { data } = await db().from('lessons').select('markdown,atualizado_em').eq('id',item.id).single().throwOnError()
+      return {texto:data.markdown,versao:data.atualizado_em}
+    })
+  }
+
   function controles(item: Materia | Resumo, itens: (Materia | Resumo)[]) {
     const aula = 'numero' in item
     const nome = aula ? item.titulo : item.nome
@@ -92,12 +101,10 @@ export default function Biblioteca({ materia }: { materia?: string }) {
       <button disabled={ocupado || i === itens.length-1 || !!termo} aria-label={'Descer ' + nome} onClick={() => mover(i+1)}>↓</button>
       {aula && <>
         <button disabled={ocupado} onClick={() => executar(async () => {
-          const { data } = await db().from('lessons').select('markdown').eq('id', item.id).single().throwOnError()
-          await db().from('lessons').insert({ subject_id: materia, titulo: nome + ' (cópia)', markdown: data.markdown }).throwOnError()
+          await db().from('lessons').insert({ subject_id: materia, titulo: nome + ' (cópia)', markdown: await textoAtual(item) }).throwOnError()
         })}>Duplicar</button>
         <button disabled={ocupado} onClick={() => executar(async () => {
-          const { data } = await db().from('lessons').select('markdown').eq('id', item.id).single().throwOnError()
-          exportar(nome, data.markdown)
+          exportar(nome, await textoAtual(item))
         }, false)}>Exportar .md</button>
       </>}
       <button disabled={ocupado} onClick={excluir}>Excluir</button>
@@ -114,6 +121,15 @@ export default function Biblioteca({ materia }: { materia?: string }) {
       }, false)}>Sair</Botao>
     </div>
     {materia && <Link to="/materias" onClick={() => buscar('')}>← Matérias</Link>}
+    {semCopia().map(sessao => {
+      const estado = lerAula(sessao.aula)
+      return <Aviso key={sessao.id}>
+        A última edição de “{sessao.titulo}” está apenas na memória. Fechar ou recarregar a página pode apagá-la.{' '}
+        {estado.mensagem}{' '}
+        <button onClick={() => exportar(sessao.titulo,estado.texto ?? sessao.texto)}>Exportar .md</button>{' '}
+        {estado.tentar && <button onClick={sessao.tentar}>Tentar salvar novamente</button>}
+      </Aviso>
+    })}
     <h1>{atual?.nome ?? 'Minhas matérias'}</h1>
     {erro && <Aviso>{erro} <button onClick={() => renovar(v => v+1)}>Atualizar</button></Aviso>}
     {ocupado && <p role="status">Carregando…</p>}
@@ -139,10 +155,17 @@ export default function Biblioteca({ materia }: { materia?: string }) {
           }}/>
         </Barra>
         {!lista.some(filtrar) && <p>{termo ? 'Nenhuma aula encontrada.' : 'Crie ou importe sua primeira aula.'}</p>}
-        {lista.filter(filtrar).map(a => <article key={a.id} className={s.linha}>
-          <Link to={`/materias/${materia}/aula/${a.numero}/1`}>{a.numero}. {a.titulo}</Link>
-          {controles(a, lista)}
-        </article>)}
+        {lista.filter(filtrar).map(a => {
+          const estado = lerAula(a)
+          const url = `/materias/${materia}/aula/${a.numero}/1`
+          return <article key={a.id} className={s.linha}>
+            <Link to={url}>{a.numero}. {a.titulo}</Link>
+            {estado.duravel && estado.pendente && <span role="status">{estado.mensagem}{' '}
+              {estado.tentar && <Link to={url}>Reabrir e tentar novamente</Link>}
+            </span>}
+            {controles(a, lista)}
+          </article>
+        })}
       </> : <div className={s.grade}>
         {!visiveis.length && <p>{termo ? 'Nenhuma matéria encontrada.' : 'Crie sua primeira matéria.'}</p>}
         {visiveis.map(m => <article key={m.id} style={{borderTopColor:m.cor}}>

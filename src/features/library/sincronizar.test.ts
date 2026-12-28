@@ -84,3 +84,19 @@ it('ignora a leitura atrasada da outra aba após salvar uma edição mais recent
   await leitura
   expect(abrir).not.toHaveBeenCalled()
 })
+
+it('drena a última edição ao sair durante uma gravação lenta', async () => {
+  vi.useFakeTimers()
+  const enviar = vi.fn(async () => {
+    await new Promise(resolve => setTimeout(resolve,100))
+    return 'v3'
+  })
+  const f = fila('v2',enviar,vi.fn(),vi.fn())
+  f.alterar('primeira')
+  void f.gravar()
+  f.alterar('última')
+  void f.gravar()
+  f.encerrar()
+  await vi.runAllTimersAsync()
+  expect(enviar.mock.calls).toEqual([[{texto:'primeira',versao:'v2'}],[{texto:'última',versao:'v3'}]])
+})

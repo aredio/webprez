@@ -55,3 +55,14 @@ it('mantém a ordem em uma aula de 30 slides', () => {
   expect(lista).toHaveLength(30)
   lista.forEach((s, i) => expect(s.html).toBe('<h1>Aula ' + i + '</h1>'))
 })
+
+it.each([
+  ['==**a**==','<mark><strong>a</strong></mark>'],
+  ['==*a*==','<mark><em>a</em></mark>'],
+  ['==texto **a** fim==','<mark>texto <strong>a</strong> fim</mark>'],
+  ['**==a==**','<strong><mark>a</mark></strong>'],
+  ['==sem fechamento','==sem fechamento'],
+  ['`==código==`','<code>==código==</code>'],
+])('marca-texto com ênfase ou delimitadores literais em %s', (md,html) => {
+  expect(slides(md)[0].html).toBe('<p>'+html+'</p>')
+})

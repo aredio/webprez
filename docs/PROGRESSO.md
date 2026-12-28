@@ -1,7 +1,7 @@
 # Progresso
 
 ## Fase 1 — Base
-- React, TypeScript strict, Vite, Router, ESLint e Vitest. Guia público em /estilo.
+- React, TypeScript strict, Vite, Router, ESLint e Vitest. Configuração em [CONFIGURAR.md](CONFIGURAR.md). Guia público em /estilo.
 - Temas Claro, Escuro e Quadro. Fontes locais Montserrat, Caladea e Liberation Sans.
 
 ## Fase 2 — Markdown e apresentação
@@ -35,6 +35,6 @@
 
 ## Correções da revisão
 - 004 valida o dono e autoriza mídias exibidas por caminho exato. Atualizar cópias antigas após revisar o rascunho.
-- Conflitos preservam cópia para comparar, restaurar ou exportar. Sincronização limpa e recuperação verificadas em duas janelas WebKit.
+- Editor, biblioteca, exportação e duplicação consultam o mesmo estado por aula. A confirmação libera a edição se não houver conflito. Falhas indicam tentativa automática ou manual.
 - Cabeçalho sem quebra final, itálico com negrito, contraste AA, paginação e 005 com numeração atômica por matéria.
-- Lint, 60 testes e build locais. Seis criações simultâneas via PostgREST. Falta aplicar migrações e validar no ambiente hospedado.
+- Lint, 98 testes e build passaram. Oito combinações de tela, envio e armazenamento. WebKit com API simulada validou falha parcial, edição retomada e nova tentativa manual. Falta aplicar migrações e validar no ambiente hospedado.

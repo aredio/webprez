@@ -13,5 +13,5 @@ export function db() {
 }
 
 export type Materia = { id: string; nome: string; cor: string; ordem: number }
-export type Resumo = { id: string; subject_id: string; numero: number; titulo: string; atualizado_em: string }
-export type Licao = Resumo & { owner_id: string; markdown: string }
+export type Resumo = { owner_id: string; id: string; subject_id: string; numero: number; titulo: string; atualizado_em: string }
+export type Licao = Resumo & { markdown: string }

@@ -13,83 +13,128 @@ export function recuperarRemoto(aula: Licao, local: Rascunho | null) {
   }
 }
 
-export function fila(versao: string, enviar: Enviar, informar: (estado: string) => void,
-  guardar: (dados: Rascunho | null) => void, recuperar?: (dados: Rascunho) => void) {
-  let texto: string | undefined
+export type Estado = {
+  texto: string
+  servidor: {versao:string; texto:string | undefined}
+  copiaLocal: boolean
+  envio: 'parado' | 'enviando' | 'falhou'
+  conflito: boolean
+}
+
+export function inicial(versao:string, texto:string): Estado {
+  return { texto, servidor:{versao,texto}, copiaLocal:false, envio:'parado', conflito:false }
+}
+
+export function situacao(e:Estado, editor:boolean) {
+  const enviando = e.envio === 'enviando'
+  const pendente = e.texto !== e.servidor.texto || enviando
+  const duravel = !pendente || e.copiaLocal
+  let mensagem = pendente ? 'Sincronização pendente' : 'Salvo no Supabase'
+  if (enviando) mensagem = 'Salvando…'
+  if (e.envio === 'falhou') mensagem = editor
+    ? 'Falha ao salvar. Nova tentativa automática…'
+    : 'Falha ao salvar. Faça uma nova tentativa manual.'
+  if (e.conflito) {
+    mensagem = 'Conflito entre versões. '
+    if (e.envio === 'falhou') mensagem += 'Falha ao salvar. Sem nova tentativa automática. '
+    mensagem += duravel ? 'Compare as versões antes de restaurar.' : 'Falha ao guardar a cópia. Tente de novo manualmente.'
+  }
+  return {
+    texto:e.texto, versao:e.servidor.versao, envio:e.envio, conflito:e.conflito, mensagem, pendente, duravel,
+    bloqueado:e.conflito || !duravel,
+    tentar:!enviando && (!duravel || (!e.conflito && e.envio === 'falhou')),
+    restaurar:!enviando && duravel && (e.conflito || !pendente),
+    liberar:!editor && !enviando && duravel,
+  }
+}
+
+export function fila(base: string | Estado, enviar: Enviar, informar: (estado: string) => void,
+  guardar: (dados: Rascunho | null) => void, recuperar?: (dados: Rascunho) => void,
+  aoFinalizar?: (continuar: boolean) => void) {
+  const e = typeof base === 'string' ? inicial(base,'') : base
   let consulta = 0
-  let ocupado = false
-  let conflito = false
-  let encerrado = false
+  let editor = true
   let timer: ReturnType<typeof setTimeout>
   let atraso = 1500
+  const atual = () => situacao(e,editor)
+  const ocupado = () => e.envio === 'enviando'
+  const dados = () => ({versao:e.servidor.versao,texto:e.texto})
   function agendar(ms: number) {
     clearTimeout(timer)
-    if (!encerrado && !conflito) timer = setTimeout(gravar, ms)
+    if (editor && !e.conflito) timer = setTimeout(gravar, ms)
   }
   function bloquear() {
-    conflito = true
-    if (texto !== undefined) recuperar?.({ versao, texto })
+    e.conflito = true
     clearTimeout(timer)
-    informar('Conflito entre versões. Confira a cópia de recuperação.')
+    if (atual().pendente) recuperar?.(dados())
+    informar(atual().mensagem)
   }
   async function gravar() {
-    if (ocupado || conflito || texto === undefined) return
-    ocupado = true
-    const enviado = texto
-    informar('Salvando…')
+    if (ocupado() || e.conflito || !atual().pendente) return
+    clearTimeout(timer)
+    e.envio = 'enviando'
+    const enviado = dados()
+    informar(atual().mensagem)
+    let continuar = false
     try {
-      const nova = await enviar({ versao, texto: enviado })
-      if (!nova) return bloquear()
+      const versao = await enviar(enviado)
+      if (!versao) return bloquear()
       consulta++
-      versao = nova
+      e.servidor = {versao,texto:enviado.texto}
       atraso = 1500
-      if (conflito) return
-      if (texto === enviado) {
-        texto = undefined
-        guardar(null)
-        informar('Salvo no Supabase')
-      } else {
-        guardar({ versao, texto })
-        agendar(0)
-      }
+      if (e.conflito) return
+      continuar = e.texto !== enviado.texto
+      guardar(continuar ? dados() : null)
     } catch {
-      if (!conflito) {
-        informar('Falha ao salvar. Nova tentativa automática…')
+      e.envio = 'falhou'
+      if (!e.conflito) {
         agendar(atraso)
         atraso = Math.min(30000, atraso * 2)
       }
-    } finally { ocupado = false }
+    } finally {
+      if (ocupado()) e.envio = 'parado'
+      aoFinalizar?.(continuar)
+      informar(atual().mensagem)
+    }
+    if (continuar) await gravar()
   }
   return {
+    atual,
     async outraAba(salvou: boolean, ler: () => Promise<Licao>, abrir: (aula: Licao) => void) {
-      if (conflito || encerrado) return
-      if (texto !== undefined) return bloquear()
+      if (e.conflito || !editor) return
+      if (atual().pendente) return bloquear()
       if (!salvou) return
       const pedido = ++consulta
       try {
         const aula = await ler()
-        if (encerrado || conflito || pedido !== consulta || aula.atualizado_em === versao) return
-        if (texto !== undefined) return bloquear()
+        if (!editor || e.conflito || pedido !== consulta || aula.atualizado_em === e.servidor.versao) return
+        if (atual().pendente) return bloquear()
         abrir(aula)
       } catch {
-        if (!encerrado && !conflito && texto === undefined) informar('Falha ao sincronizar. Recarregue a aula.')
+        if (editor && !e.conflito && !atual().pendente) informar('Falha ao sincronizar. Recarregue a aula.')
       }
     },
     alterar(valor: string) {
-      texto = valor
-      if (conflito) recuperar?.({ versao, texto })
-      else {
-        informar('Alterações pendentes')
-        guardar({ versao, texto })
-        agendar(650)
-      }
+      e.texto = valor
+      if (e.conflito) return bloquear()
+      if (!ocupado()) e.envio = 'parado'
+      guardar(atual().pendente ? dados() : null)
+      if (atual().pendente) agendar(650)
+      informar(atual().mensagem)
     },
-    versaoSalva: () => !ocupado && !conflito && texto === undefined ? versao : null,
-    gravar, bloquear,
-    iniciar() { encerrado = false },
+    versaoSalva() {
+      const a = atual()
+      return a.conflito || a.pendente ? null : a.versao
+    },
+    gravar, bloquear, ocupado,
+    iniciar() {
+      editor = true
+      if (atual().pendente && !ocupado()) agendar(650)
+    },
     encerrar() {
-      encerrado = true
+      editor = false
       clearTimeout(timer)
+      void gravar()
     },
   }
 }

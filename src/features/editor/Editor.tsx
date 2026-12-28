@@ -47,7 +47,7 @@ export default function Editor({ documento }: { documento?: Documento }) {
         <span role="status">{e.estado}</span>
         <button className={s.baixar} aria-haspopup="dialog" onClick={() => abrir(true)}>+ Mídia</button>
         <button className={s.baixar} aria-expanded={painel} onClick={() => mostrar(!painel)}>Personalizar</button>
-        <button className={s.baixar} onClick={() => exportar(documento?.titulo ?? 'rascunho', e.texto())}>Exportar .md</button>
+        <button className={s.baixar} onClick={() => exportar(documento?.titulo ?? 'rascunho', documento?.texto ?? e.texto())}>Exportar .md</button>
         {documento && <Publicar texto={e.texto} documento={documento}/>}
         <Botao title="Apresentar (Ctrl+Enter)" onClick={e.apresentar}>▷ Apresentar</Botao>
       </div>
