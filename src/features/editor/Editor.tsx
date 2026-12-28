@@ -1,3 +1,4 @@
+import { EscalaImagem } from './EscalaImagem'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Documento } from '../library/Abrir'
@@ -32,21 +33,31 @@ export default function Editor({ documento }: { documento?: Documento }) {
   const [midia, abrir] = useState(false)
   const [visual, visualizar] = useState(false)
   const [painel, mostrar] = useState(() => matchMedia('(min-width: 1100px)').matches)
+  const [foto, escolher] = useState<{img:HTMLImageElement;n:number;slide:number;html:string}>()
   const lista = useRef<HTMLDivElement>(null)
   const { slides, metadados } = e.aula
   const i = e.indice
+  const selecionada = foto?.slide === i && foto.html === slides[i].html ? slides[i].imagens?.[foto.n] : undefined
+  useEffect(() => {
+    if (foto && !selecionada) escolher(undefined)
+  }, [foto, selecionada])
+  function fecharFoto() {
+    mostrar(false)
+    escolher(undefined)
+    requestAnimationFrame(()=>foto?.img.focus())
+  }
   useEffect(() => {
     lista.current?.children[i]?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }, [i, e.show])
 
   return <>
-    <main hidden={!!e.show} className={s.editor} data-visual={visual} data-painel={painel}>
+    <main hidden={!!e.show} className={s.editor} data-visual={visual} data-painel={painel} data-imagem={!!selecionada && painel}>
       <div className={s.topo}>
         <Link to={documento ? '/materias/' + documento.materia : '/materias'}>← Biblioteca</Link>
         {documento && <strong>{documento.titulo}</strong>}
         <span role="status">{e.estado}</span>
         <button className={s.baixar} aria-haspopup="dialog" onClick={() => abrir(true)}>+ Mídia</button>
-        <button className={s.baixar} aria-expanded={painel} onClick={() => mostrar(!painel)}>Personalizar</button>
+        <button className={s.baixar} aria-expanded={painel} onClick={() => {escolher(undefined); mostrar(!painel || !!selecionada)}}>Personalizar</button>
         <button className={s.baixar} onClick={() => exportar(documento?.titulo ?? 'rascunho', documento?.texto ?? e.texto())}>Exportar .md</button>
         {documento && <Publicar texto={e.texto} documento={documento}/>}
         <Botao title="Apresentar (Ctrl+Enter)" onClick={e.apresentar}>▷ Apresentar</Botao>
@@ -69,10 +80,16 @@ export default function Editor({ documento }: { documento?: Documento }) {
         <div className={s.painel}>
           <div className={s.barra}><strong>Pré-visualização</strong><span>Slide {i+1} de {slides.length}</span></div>
           <div className={s.palco} data-tema={metadados.tema} data-fonte={metadados.fonte}>
-            <Previa slide={slides[i]}/>
+            <Previa slide={slides[i]} editar={(img,n)=>{
+              escolher({img,n,slide:i,html:slides[i].html})
+              mostrar(true)
+            }}/>
           </div>
         </div>
-        {painel && <Painel editor={e} fechar={() => mostrar(false)}/>}
+        {painel && (foto && selecionada ?
+          <EscalaImagem key={foto.n} img={foto.img} ajuste={selecionada} fechar={fecharFoto}
+            gravar={valor=>e.ajustarImagem(foto.n,valor)} desfazer={e.desfazer}/>
+          : <Painel editor={e} fechar={() => mostrar(false)}/>)}
       </div>
       {e.erro && <div role="alert">Não foi possível atualizar a prévia. Confira o Markdown.</div>}
       <div className={s.rodape}>

@@ -1,4 +1,5 @@
-import { memo, useEffect, useMemo, useRef, useState } from 'react'
+import { dimensionar } from './escala'
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ativarVideos, carregarImagens } from './midia'
 import type { Aula } from '../parser'
 import s from './demo.module.css'
@@ -30,6 +31,15 @@ export const Folha = memo(function Folha({ slide, ativo = false, token }: { slid
   useEffect(() => {
     if (ativo) return ativarVideos(ref.current!)
   }, [ativo, html])
+  useLayoutEffect(() => {
+    const fotos = ref.current!.querySelectorAll('img')
+    fotos.forEach((img,i) => {
+      const aplicar = () => dimensionar(img,slide.imagens?.[i] ?? {})
+      img.onload = aplicar
+      aplicar()
+    })
+    return () => fotos.forEach(img => { img.onload = null })
+  }, [html,slide.imagens])
   const camadas: string[] = []
   if (slide.escurecimento) {
     const tinta = 'color-mix(in srgb, var(--preto) ' + slide.escurecimento + '%, transparent)'
@@ -42,7 +52,7 @@ export const Folha = memo(function Folha({ slide, ativo = false, token }: { slid
       data-variavel={!!(slide.imagem || slide.gradiente || (!slide.fundo && slide.escurecimento))}
       style={{ backgroundColor: slide.fundo, backgroundImage: camadas.join(', '),
         color: slide.cor, textAlign: slide.alinhamento }}>
-      <div ref={ref} className={s.conteudo} dangerouslySetInnerHTML={html} />
+      <div data-conteudo="" ref={ref} className={s.conteudo} dangerouslySetInnerHTML={html} />
       {(slide.creditos || erro) && <div className={s.creditos}>
         {erro && <span role="status">Mídia indisponível. </span>}{slide.creditos?.join(' • ')}
       </div>}

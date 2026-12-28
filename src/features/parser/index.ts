@@ -1,3 +1,4 @@
+import { imagensDoSlide, type Imagem } from './imagens'
 import { caminhoPrivado } from '../../lib/arquivosPrivados'
 import { unified } from 'unified'
 import remarkParse from 'remark-parse'
@@ -95,6 +96,7 @@ function formatar(node: Root | Element, creditos: Set<string>) {
 const render = unified().use(remarkParse).use(remarkRehype)
   .use(() => (root: Root, file) => {
     const creditos = new Set<string>()
+    file.data.imagens = imagensDoSlide(root, String(file.value))
     formatar(root, creditos)
     file.data.creditos = creditos
   })
@@ -147,7 +149,7 @@ export function renderSlide(texto: string) {
   const instrucao = linhas[primeira]?.match(diretiva)
   const dados = new Map<string, string>()
   if (instrucao || /^\s*<!--\s*slide:/.test(linhas[primeira] ?? '')) {
-    linhas.splice(primeira, 1)
+    linhas[primeira] = ' '.repeat(linhas[primeira].length)
     for (const par of (instrucao?.[2] ?? '').split(/\s+/)) {
       const igual = par.indexOf('=')
       if (igual > 0) dados.set(par.slice(0, igual), par.slice(igual + 1))
@@ -156,6 +158,7 @@ export function renderSlide(texto: string) {
   const chave = dados.get('alinhamento')
   const estilo = aparencia(dados)
   const arquivo = render.processSync(linhas.join('\n'))
+  const imagens = arquivo.data.imagens as Imagem[]
   const fontes = arquivo.data.creditos as Set<string>
   const midias = arquivo.data.midias as Set<string>
   const fundo = caminhoPrivado(estilo.imagem)
@@ -168,6 +171,7 @@ export function renderSlide(texto: string) {
   }
   return {
     ...estilo,
+    imagens: imagens.length ? imagens : undefined,
     midias: midias.size ? [...midias] : undefined,
     creditos: fontes.size ? [...fontes] : undefined,
     alinhamento: chave && Object.hasOwn(alinhamentos, chave) ? alinhamentos[chave as keyof typeof alinhamentos] : 'left' as const,

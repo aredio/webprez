@@ -75,3 +75,11 @@
   .editor[data-painel=true] .fonte,.editor[data-painel=true] .painel {display:none}
   .topo {justify-content:center}
 }
+.previa img[role=button] {cursor:pointer}
+.previa img[role=button]:focus-visible {outline:6px solid var(--acao);outline-offset:-6px}
+.alerta {pointer-events:none}
+@media(max-width:800px) {
+  .editor[data-imagem=true] .paineis {grid-template-rows:36% minmax(0,1fr)}
+  .editor[data-imagem=true] .painel {display:flex}
+  .editor[data-imagem=true] .painel .barra {display:none}
+}

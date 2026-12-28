@@ -1,3 +1,6 @@
 .aluno {display:grid;place-items:center;min-height:100dvh;text-align:center;padding:var(--xl)}
 .aluno h1 {font-size:var(--medio);margin-bottom:var(--sm)}
 .aluno button {padding:var(--md);border-radius:var(--raio)}
+@media print {
+  .aluno {display:block;min-height:0;padding:0}
+}

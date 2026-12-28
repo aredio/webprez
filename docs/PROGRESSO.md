@@ -25,7 +25,7 @@
 ## Fase 6 — Mídia
 - Configuração do Storage privado e chaves em docs/MIDIA.md. Upload até 1920 px.
 - Pixabay com filtro seguro, cache de 24 h e cópia ao Storage. KLIPY direto com RLS e créditos.
-- @video carrega na apresentação do slide e recebe pausa ao sair.
+- @video pausa ao sair. Imagens e GIFs aceitam escala de 10 a 200% e alinhamento. Clique ou Enter na prévia abre o painel. Sem atributos, o modo é Ajustar.
 
 ## Fase 7 — Publicação
 - Migração e configuração em docs/PUBLICACAO.md. Publicar cria uma cópia da versão salva.
@@ -37,4 +37,4 @@
 - 004 valida o dono e autoriza mídias exibidas por caminho exato. Atualizar cópias antigas após revisar o rascunho.
 - Editor, biblioteca, exportação e duplicação consultam o mesmo estado por aula. A confirmação libera a edição se não houver conflito. Falhas indicam tentativa automática ou manual.
 - Cabeçalho sem quebra final, itálico com negrito, contraste AA, paginação e 005 com numeração atômica por matéria.
-- Lint, 98 testes e build passaram. Oito combinações de tela, envio e armazenamento. WebKit com API simulada validou falha parcial, edição retomada e nova tentativa manual. 006 testada em PostgreSQL sem grants automáticos. Falta aplicar e validar no ambiente hospedado.
+- Lint, 113 testes e build. WebKit local com API simulada, aluno a 375 px, desfazer e impressão 16:9. Migração 006 testada em PostgreSQL sem grants automáticos. Falta validar no ambiente hospedado.

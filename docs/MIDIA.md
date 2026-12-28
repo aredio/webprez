@@ -15,3 +15,12 @@
 - **GIFs** usa [Search KLIPY](https://docs.klipy.com/attribution), [content_filter=high](https://docs.klipy.com/gifs-api/gifs-search-api) e uma grade exclusiva. A [ordem e as URLs originais](https://docs.klipy.com/integration-requirements) são preservadas. Não há cópia do GIF. A documentação não garante validade permanente. O slide mostra a fonte e a [autoria fornecida](https://klipy.com/support/api-terms), inclusive em fundos. Revise a mídia antes de apresentar.
 - Para vídeo, escreva `@video(URL)` em uma linha, com link HTTPS do YouTube ou Vimeo. O player é ativado ao apresentar o slide. Mudar de slide, entrar na visão geral ou escurecer a tela envia o comando de pausa.
 - Sem sessão, `GET /api/pixabay?q=lua&page=1` deve responder 401. No navegador do professor, confira que a consulta ao Pixabay não contém a chave e que o GIF aponta para o domínio original. Teste a falha de um provedor e feche o modal para continuar editando.
+
+## Tamanho e corte
+
+Na prévia, clique na imagem ou selecione-a com Tab e pressione Enter. O painel mostra o tamanho no slide de 1280 × 720. O controle deslizante pré-visualiza o tamanho durante o arrasto e grava uma única alteração ao soltar. Confirme o campo numérico com Enter ou saindo do campo.
+
+- `![Mapa](mapa.png){escala=150 alinhamento=centro}` usa 1,5 vez a largura e a altura naturais da imagem salva. A escala aceita inteiros de 10 a 200. Acima de 100% pode haver perda de nitidez.
+- `esquerda` e `direita` preservam a borda correspondente. `centro` distribui o corte entre os lados. Uma imagem sozinha fica centralizada verticalmente quando dimensionada. Com texto, a imagem ocupa espaço no fluxo do conteúdo.
+- **Ajustar** remove os atributos e recupera o encaixe original. Cada ocorrência é independente.
+- Para salvar em PDF, abra a apresentação, aguarde as imagens e use a impressão do navegador. Escolha formato 16:9 (1280 × 720 px), sem margens ou cabeçalhos e com gráficos de fundo. Confira a prévia de impressão. GIFs ficam estáticos no PDF.

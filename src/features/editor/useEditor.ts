@@ -1,6 +1,7 @@
+import { alterarImagem, type Ajuste } from '../parser/imagens'
 import { useEffect, useRef, useState } from 'react'
 import type { EditorView } from '@codemirror/view'
-import { undo, undoDepth } from '@codemirror/commands'
+import { isolateHistory, undo, undoDepth } from '@codemirror/commands'
 import { dividir, parseMarkdown, renderSlide, type Aula } from '../parser'
 import { indiceAtual, reorganizar, type Acao } from './operacoes'
 import { aplicar, montar } from './codigo'
@@ -150,6 +151,18 @@ export function useEditor(documento?: Documento) {
       const v = view.current!
       const spec = inserirMidia(v.state.doc.toString(), v.state.selection.main.head, item, fundo)
       v.dispatch({ ...spec, userEvent:'painel', scrollIntoView:true })
+    },
+    ajustarImagem(n:number, ajuste:Ajuste) {
+      const v = view.current!
+      const doc = v.state.doc.toString()
+      const bloco = dividir(doc).blocos[indice]
+      if (!bloco) return
+      const slide = renderSlide(bloco.texto)
+      const imagem = slide.imagens?.[n]
+      if (!imagem || slide.html !== aula.slides[indice]?.html) return
+      const changes = alterarImagem(bloco.inicio,imagem,ajuste)
+      if (doc.slice(changes.from,changes.to) !== changes.insert)
+        v.dispatch({changes, userEvent:'painel', annotations:isolateHistory.of('full')})
     },
     configurarAula(campo: CampoAula, valor: string) {
       const v = view.current!

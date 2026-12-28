@@ -1,6 +1,6 @@
 import { memo, useEffect, useRef, useState } from 'react'
 import Reveal from 'reveal.js'
-import 'reveal.js/reveal.css'
+import './reveal.css'
 import type { Aula } from '../parser'
 import s from './demo.module.css'
 
