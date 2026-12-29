@@ -1,3 +1,4 @@
+import { medirFonte, type ResultadoFonte } from './fonte'
 import { dimensionar } from './escala'
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ativarVideos, carregarImagens } from './midia'
@@ -18,7 +19,7 @@ export function fundoEscuro(slide: Aula['slides'][number]) {
     : slide.imagem || sombra >= .5 ? true : undefined
 }
 
-export const Folha = memo(function Folha({ slide, ativo = false, token }: { slide: Aula['slides'][number]; ativo?: boolean; token?: string }) {
+export const Folha = memo(function Folha({ slide, ativo = false, token, aoMedir }: { aoMedir?:(r:ResultadoFonte)=>void; slide: Aula['slides'][number]; ativo?: boolean; token?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const [fundo, definir] = useState('')
   const [erro, avisar] = useState(false)
@@ -40,6 +41,24 @@ export const Folha = memo(function Folha({ slide, ativo = false, token }: { slid
     })
     return () => fotos.forEach(img => { img.onload = null })
   }, [html,slide.imagens])
+  useLayoutEffect(() => {
+    const alvo = ref.current!
+    function recalcular() {
+      const resultado = medirFonte(alvo, slide)
+      aoMedir?.(resultado)
+    }
+    const tema = alvo.closest('[data-tema]')
+    const observador = new MutationObserver(recalcular)
+    if (tema) observador.observe(tema, { attributes:true, attributeFilter:['data-tema','data-fonte'] })
+    alvo.addEventListener('load', recalcular, true)
+    document.fonts.addEventListener('loadingdone', recalcular)
+    recalcular()
+    return () => {
+      observador.disconnect()
+      alvo.removeEventListener('load', recalcular, true)
+      document.fonts.removeEventListener('loadingdone', recalcular)
+    }
+  }, [slide, aoMedir])
   const camadas: string[] = []
   if (slide.escurecimento) {
     const tinta = 'color-mix(in srgb, var(--preto) ' + slide.escurecimento + '%, transparent)'

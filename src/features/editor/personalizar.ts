@@ -3,7 +3,7 @@ import { diretiva, paleta } from '../parser/estilo'
 import { indiceAtual } from './operacoes'
 
 export type CampoAula = 'tema' | 'fonte' | 'transicao'
-export type CampoSlide = 'credito' | 'fundo' | 'cor' | 'alinhamento' | 'transicao' | 'escurecimento'
+export type CampoSlide = 'fonte-tamanho' | 'credito' | 'fundo' | 'cor' | 'alinhamento' | 'transicao' | 'escurecimento'
 
 // O CodeMirror usa LF e posições UTF-16. Só o trecho modificado entra no histórico.
 export function configurarAula(texto: string, campo: CampoAula, valor: string) {

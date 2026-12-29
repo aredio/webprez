@@ -64,10 +64,10 @@ export function Apresentador({ aula, voltar, token }: { aula: Aula } & (
       cancelAnimationFrame(quadro)
       quadro = requestAnimationFrame(() => {
         const folha = deck.getCurrentSlide()?.firstElementChild
-        if (folha) sinalizar(folha.scrollHeight > folha.clientHeight || folha.scrollWidth > folha.clientWidth)
+        if (folha) sinalizar(folha.firstElementChild?.getAttribute('data-excesso') === 'true')
       })
     }
-    const observador = new ResizeObserver(medir)
+    const observador = new MutationObserver(medir)
     function atualizar() {
       const n = deck.getIndices().h
       mudar(n)
@@ -75,7 +75,7 @@ export function Apresentador({ aula, voltar, token }: { aula: Aula } & (
       endereco(n)
       observador.disconnect()
       const conteudo = deck.getCurrentSlide()?.querySelector('.' + s.conteudo)
-      if (conteudo) observador.observe(conteudo)
+      if (conteudo) observador.observe(conteudo, {attributes:true, attributeFilter:['data-excesso']})
       medir()
     }
     function ir() { deck.slide(indice()) }

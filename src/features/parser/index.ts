@@ -7,7 +7,7 @@ import sanitize, { defaultSchema } from 'rehype-sanitize'
 import stringify from 'rehype-stringify'
 import type { Element, Root, ElementContent } from 'hast'
 
-import { temas, fontes, alinhamentos, diretiva, aparencia, paleta } from './estilo'
+import { temas, fontes, alinhamentos, diretiva, aparencia, paleta, tamanhoFonte } from './estilo'
 const transicoes = ['none', 'fade', 'slide', 'convex', 'concave', 'zoom'] as const
 function opcao<T extends string>(lista: readonly T[], valor?: string) {
   return lista.find(item => item.toLowerCase() === valor?.toLowerCase())
@@ -171,6 +171,7 @@ export function renderSlide(texto: string) {
   }
   return {
     ...estilo,
+    fonteTamanho:tamanhoFonte(dados.get('fonte-tamanho') ?? ''),
     imagens: imagens.length ? imagens : undefined,
     midias: midias.size ? [...midias] : undefined,
     creditos: fontes.size ? [...fontes] : undefined,

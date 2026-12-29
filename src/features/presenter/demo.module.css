@@ -22,17 +22,18 @@
 }
 .folha[data-escuro=true] {--destaque:var(--papel);color:var(--papel)}
 .folha[data-escuro=false] {--destaque:var(--preto);color:var(--preto)}
-.conteudo {display:flow-root}
+.conteudo {display:flow-root;font-size:calc(var(--texto-slide) * var(--fator-fonte,1))}
 .conteudo>* {margin:0}
 .conteudo>*+* {margin-top:var(--xl)}
 .conteudo p {color:inherit}
-.conteudo h1 {font-size:var(--titulo-slide)}
+.conteudo h1 {font-size:calc(var(--titulo-slide) * var(--fator-fonte,1))}
 .conteudo h2 {font-size:1.6em}
 .conteudo h3 {font-size:1.25em}
 .conteudo li {margin-bottom:var(--md)}
 .conteudo ul,.conteudo ol {padding-inline-start:1.3em}
 .conteudo img,.conteudo iframe {max-width:100%;max-height:570px;vertical-align:middle;border:0}
 .conteudo iframe {width:860px;aspect-ratio:16/9}
+.conteudo table {font-size:inherit}
 .conteudo pre {font-size:.8em;white-space:pre-wrap}
 .conteudo mark {background:var(--aviso);color:var(--preto)}
 .conteudo a,.conteudo :global(.destaque) {font-weight:bold;color:var(--destaque);background-color:var(--base-destaque,transparent)}

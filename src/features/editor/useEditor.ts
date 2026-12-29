@@ -37,6 +37,7 @@ export function useEditor(documento?: Documento) {
     return documento && Number.isSafeInteger(slide) && slide > 0 ? Math.min(slide, aula.slides.length) - 1 : 0
   })
   const [indice, mudar] = useState(primeiro)
+  const [medicao, medir] = useState({percentual:100, excesso:false})
   const [podeDesfazer, permitir] = useState(false)
   const [erro, avisar] = useState(false)
   const [selecao, selecionarTexto] = useState(false)
@@ -183,6 +184,7 @@ export function useEditor(documento?: Documento) {
       return !!spec
     },
     texto: () => view.current!.state.doc.toString(),
+    medicao, medir,
     estado: documento?.estado ?? estado, aula, show, indice: Math.min(indice, aula.slides.length - 1), podeDesfazer,
     erro, caixa, agir, voltar,
     apresentar: () => apresentar(view.current!),

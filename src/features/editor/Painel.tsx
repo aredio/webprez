@@ -130,6 +130,25 @@ export function Painel({ editor, fechar }: { editor: Editor; fechar: () => void 
     </fieldset>
     <fieldset>
       <legend>Slide {editor.indice + 1}</legend>
+      <label>Tamanho da fonte · {editor.medicao.percentual}%
+        <select value={slide.fonteTamanho === undefined ? 'auto' : 'manual'}
+          onChange={e => configurarSlide('fonte-tamanho', e.target.value === 'auto' ? '' : editor.medicao.percentual + '%')}>
+          <option value="auto">Automático</option><option value="manual">Manual</option>
+        </select>
+      </label>
+      {slide.fonteTamanho !== undefined && <div className={s.dupla}>
+        <input aria-label="Escala da fonte" type="range" min="50" max="200" value={slide.fonteTamanho}
+          onChange={e => configurarSlide('fonte-tamanho', e.target.value + '%')}/>
+        <input aria-label="Fonte em porcentagem" type="number" min="50" max="200"
+          key={editor.indice + ':' + slide.fonteTamanho} defaultValue={slide.fonteTamanho}
+          onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur() }}
+          onBlur={e => {
+            const valor = e.target.valueAsNumber
+            e.target.value = String(Number.isInteger(valor) ? Math.max(50, Math.min(200, valor)) : slide.fonteTamanho)
+            if (e.target.valueAsNumber !== slide.fonteTamanho) configurarSlide('fonte-tamanho', e.target.value + '%')
+          }}/>
+      </div>}
+      {editor.medicao.excesso && <p role="status">O conteúdo não cabe em {editor.medicao.percentual}%. Divida o slide.</p>}
       <div className={s.dupla}>
         <label>Alinhamento<select value={slide.alinhamento} onChange={e =>
           configurarSlide('alinhamento', e.target.value === 'center' ? 'centro' : e.target.value === 'right' ? 'direita' : 'esquerda')}>

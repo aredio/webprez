@@ -30,3 +30,7 @@ export function aparencia(dados: Map<string,string>) {
     escurecimento: intensidade && /^(?:\d{1,2}|100)$/.test(intensidade) ? Number(intensidade) : undefined,
   }
 }
+
+export function tamanhoFonte(valor:string) {
+  if (/^-?\d+%$/.test(valor)) return Math.max(50, Math.min(200, Number(valor.slice(0,-1))))
+}

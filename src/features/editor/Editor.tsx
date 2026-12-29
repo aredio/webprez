@@ -80,7 +80,7 @@ export default function Editor({ documento }: { documento?: Documento }) {
         <div className={s.painel}>
           <div className={s.barra}><strong>Pré-visualização</strong><span>Slide {i+1} de {slides.length}</span></div>
           <div className={s.palco} data-tema={metadados.tema} data-fonte={metadados.fonte}>
-            <Previa slide={slides[i]} editar={(img,n)=>{
+            <Previa aoMedir={e.medir} excesso={e.medicao.excesso} slide={slides[i]} editar={(img,n)=>{
               escolher({img,n,slide:i,html:slides[i].html})
               mostrar(true)
             }}/>

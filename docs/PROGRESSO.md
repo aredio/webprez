@@ -37,4 +37,4 @@
 - 004 valida o dono e autoriza mídias exibidas por caminho exato. Atualizar cópias antigas após revisar o rascunho.
 - Editor, biblioteca, exportação e duplicação consultam o mesmo estado por aula. A confirmação libera a edição se não houver conflito. Falhas indicam tentativa automática ou manual.
 - Cabeçalho sem quebra final, itálico com negrito, contraste AA, paginação e 005 com numeração atômica por matéria.
-- Lint, 113 testes e build. WebKit local com API simulada, aluno a 375 px, desfazer e impressão 16:9. Migração 006 testada em PostgreSQL sem grants automáticos. Falta validar no ambiente hospedado.
+- Manual validado pelo parser. Fonte por slide automática (60–100%) ou manual (fonte-tamanho=50% a 200%), com aviso de excesso. Lint, 130 testes e build. WebKit local com API simulada, editor, miniaturas, desfazer, apresentação, aluno a 375 px e PDF 16:9. Migração 006 testada em PostgreSQL sem grants automáticos. Falta validar no ambiente hospedado.
